@@ -17,7 +17,7 @@ export class AiError extends Error {
   }
 }
 
-async function chatCompletion(env, { system, user, maxTokens = 4000, temperature = 0.8 }) {
+async function chatCompletion(env, { system, user, maxTokens = 4000, temperature = 0.8, reasoningEffort }) {
   const apiKey = env.GROQ_API_KEY;
   if (!apiKey) throw new AiError('AI service is not configured', 503);
   const model = env.GROQ_MODEL || 'openai/gpt-oss-20b';
@@ -40,6 +40,7 @@ async function chatCompletion(env, { system, user, maxTokens = 4000, temperature
         ],
         temperature,
         max_tokens: maxTokens,
+        ...(reasoningEffort ? { reasoning_effort: reasoningEffort } : {}),
         response_format: { type: 'json_object' },
       }),
       signal: controller.signal,
@@ -47,24 +48,49 @@ async function chatCompletion(env, { system, user, maxTokens = 4000, temperature
   } catch (e) {
     clearTimeout(timer);
     if (e?.name === 'AbortError') throw new AiError('AI request timed out', 504);
-    throw new AiError('AI provider unreachable', 502);
+    throw new AiError(`AI provider unreachable: ${e?.message || e}`, 502);
   }
   clearTimeout(timer);
 
   if (!res.ok) {
     const body = await res.text().catch(() => '');
     console.error(`Groq error ${res.status}: ${body.slice(0, 300)}`);
-    if (res.status === 429) throw new AiError('AI provider rate limit reached, try again shortly', 429);
-    if (res.status === 401 || res.status === 403) throw new AiError('AI provider authentication failed', 502);
-    throw new AiError('AI provider error', 502);
+    let detail = '';
+    try {
+      const parsed = JSON.parse(body);
+      detail = parsed?.error?.message || parsed?.error?.type || '';
+    } catch { /* ignore */ }
+    const suffix = detail ? `: ${String(detail).slice(0, 200)}` : '';
+    if (res.status === 429) throw new AiError(`AI provider rate limit reached, try again shortly${suffix}`, 429);
+    if (res.status === 401 || res.status === 403) throw new AiError(`AI provider authentication failed (HTTP ${res.status})${suffix}`, 502);
+    throw new AiError(`AI provider error (HTTP ${res.status})${suffix}`, 502);
   }
 
   const data = await res.json();
-  const content = data?.choices?.[0]?.message?.content;
+  const choice = data?.choices?.[0];
+  const content = choice?.message?.content;
   if (!content || typeof content !== 'string') {
-    throw new AiError('AI returned an empty response', 502);
+    throw new AiError(`AI returned an empty response (finish_reason: ${choice?.finish_reason || 'unknown'})`, 502);
   }
-  return { content, model, usage: data.usage || {} };
+  return { content, model, usage: data.usage || {}, finishReason: choice?.finish_reason };
+}
+
+// Run an AI call with up to `attempts` tries. Retries on transient provider
+// errors and on malformed/empty model output (the model occasionally
+// truncates JSON when reasoning consumes the token budget).
+async function withRetry(fn, attempts = 2) {
+  let lastErr;
+  for (let i = 0; i < attempts; i++) {
+    try {
+      return await fn(i);
+    } catch (e) {
+      lastErr = e;
+      if (e instanceof AiError && (e.status === 429 || e.status === 401 || e.status === 403 || e.status === 503)) {
+        throw e; // don't retry auth/config/rate errors
+      }
+    }
+  }
+  throw lastErr;
 }
 
 // Extract the first JSON object from model output, tolerating code fences
@@ -154,18 +180,22 @@ export function validateStory(raw) {
 }
 
 export async function generateStory(env, userId, config) {
-  const { content, model, usage } = await chatCompletion(env, {
-    system: storySystemPrompt(),
-    user: storyUserPrompt(config),
-    maxTokens: config.length === 'long' ? 6000 : config.length === 'medium' ? 4000 : 3000,
-    temperature: 0.85,
+  const baseTokens = config.length === 'long' ? 8000 : config.length === 'medium' ? 6000 : 4000;
+  const result = await withRetry(async (attempt) => {
+    const res = await chatCompletion(env, {
+      system: storySystemPrompt(),
+      user: storyUserPrompt(config),
+      maxTokens: attempt === 0 ? baseTokens : baseTokens + 4000,
+      temperature: 0.85,
+      reasoningEffort: 'low',
+    });
+    const parsed = extractJson(res.content);
+    const story = parsed ? validateStory(parsed) : null;
+    if (!story) throw new AiError('AI returned an invalid story response', 502);
+    return { ...res, story };
   });
-  await recordAiUsage(env, userId, 'story_generate', model, usage);
-
-  const parsed = extractJson(content);
-  const story = parsed ? validateStory(parsed) : null;
-  if (!story) throw new AiError('AI returned an invalid story response', 502);
-  return story;
+  await recordAiUsage(env, userId, 'story_generate', result.model, result.usage);
+  return result.story;
 }
 
 // ---------- Summary assessment ----------
@@ -278,18 +308,20 @@ export function validateAssessment(raw) {
 }
 
 export async function gradeSummary(env, userId, { language, cefr_level, story, summary }) {
-  const { content, model, usage } = await chatCompletion(env, {
-    system: gradingSystemPrompt(),
-    user: gradingUserPrompt({ language, cefr_level, story, summary }),
-    maxTokens: 4000,
-    temperature: 0.3,
+  const result = await withRetry(async (attempt) => {
+    const res = await chatCompletion(env, {
+      system: gradingSystemPrompt(),
+      user: gradingUserPrompt({ language, cefr_level, story, summary }),
+      maxTokens: attempt === 0 ? 6000 : 8000,
+      temperature: 0.3,
+    });
+    const parsed = extractJson(res.content);
+    const assessment = parsed ? validateAssessment(parsed) : null;
+    if (!assessment) throw new AiError('AI returned an invalid assessment response', 502);
+    return { ...res, assessment };
   });
-  await recordAiUsage(env, userId, 'summary_grade', model, usage);
-
-  const parsed = extractJson(content);
-  const assessment = parsed ? validateAssessment(parsed) : null;
-  if (!assessment) throw new AiError('AI returned an invalid assessment response', 502);
-  return assessment;
+  await recordAiUsage(env, userId, 'summary_grade', result.model, result.usage);
+  return result.assessment;
 }
 
 // ---------- Writing-level estimation ----------
