@@ -29,6 +29,21 @@ export function getLimits(env) {
   return base;
 }
 
+// Site owner account — exempt from all quotas.
+const OWNER_USER_ID = 'user_3O2pCQo4CHL6BRdzM8U8A7RB4Qj';
+
+// Comma-separated Clerk user ids exempt from all quotas (site owner/admin).
+export function getExemptUsers(env) {
+  const ids = new Set([OWNER_USER_ID]);
+  if (env.RATE_LIMIT_EXEMPT_USERS) {
+    for (const s of String(env.RATE_LIMIT_EXEMPT_USERS).split(',')) {
+      const id = s.trim();
+      if (id) ids.add(id);
+    }
+  }
+  return ids;
+}
+
 function windowStart(now, windowSeconds) {
   const windowMs = windowSeconds * 1000;
   return new Date(Math.floor(now.getTime() / windowMs) * windowMs).toISOString();
@@ -38,6 +53,9 @@ function windowStart(now, windowSeconds) {
 // `subject` must be the verified Clerk user id for authenticated routes,
 // or a stable IP-derived key for unauthenticated abuse protection.
 export async function checkRateLimit(env, subject, operation) {
+  if (getExemptUsers(env).has(subject)) {
+    return { allowed: true, remaining: Infinity, retryAfterSeconds: 0, limit: Infinity };
+  }
   const limits = getLimits(env);
   const cfg = limits[operation] || limits.api_general;
   const now = new Date();

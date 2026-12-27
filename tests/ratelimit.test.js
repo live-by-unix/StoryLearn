@@ -52,6 +52,21 @@ describe('rate limiting', () => {
     expect(limits.story_generate.limit).toBe(DEFAULT_LIMITS.story_generate.limit);
   });
 
+  it('exempts the owner account and env-listed users from all quotas', async () => {
+    const env = { DB: fakeDb(999) }; // would be blocked if counted
+    const owner = await checkRateLimit(env, 'user_3O2pCQo4CHL6BRdzM8U8A7RB4Qj', 'story_generate');
+    expect(owner.allowed).toBe(true);
+    expect(owner.limit).toBe(Infinity);
+    const extra = await checkRateLimit(
+      { ...env, RATE_LIMIT_EXEMPT_USERS: 'vip_user, other_user' },
+      'vip_user',
+      'summary_grade'
+    );
+    expect(extra.allowed).toBe(true);
+    const normal = await checkRateLimit(env, 'user3', 'story_generate');
+    expect(normal.allowed).toBe(false);
+  });
+
   it('ignmores malformed overrides', () => {
     const limits = getLimits({ RATE_LIMITS: 'not json' });
     expect(limits.api_general.limit).toBe(DEFAULT_LIMITS.api_general.limit);
