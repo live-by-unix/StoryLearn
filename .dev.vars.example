@@ -1,0 +1,5 @@
+# Local Pages Functions dev secrets (copy to .dev.vars — never commit)
+GROQ_API_KEY=
+GROQ_MODEL=openai/gpt-oss-20b
+CLERK_PUBLISHABLE_KEY=
+CLERK_SECRET_KEY=

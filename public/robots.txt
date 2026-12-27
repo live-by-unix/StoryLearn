@@ -1,0 +1,13 @@
+User-agent: *
+Allow: /
+Disallow: /dashboard
+Disallow: /learn
+Disallow: /reader
+Disallow: /write
+Disallow: /results
+Disallow: /vocabulary
+Disallow: /progress
+Disallow: /history
+Disallow: /settings
+
+Sitemap: https://storylearn-now.pages.dev/sitemap.xml

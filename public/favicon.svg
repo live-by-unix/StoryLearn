@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#6366f1"/>
+      <stop offset="1" stop-color="#8b5cf6"/>
+    </linearGradient>
+    <linearGradient id="book" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset="1" stop-color="#e0e7ff"/>
+    </linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="14" fill="url(#bg)"/>
+  <path d="M32 14c-6-3.5-13-4.5-19-3.5v36c6-1 13 0 19 3.5 6-3.5 13-4.5 19-3.5v-36c-6-1-13 0-19 3.5z" fill="url(#book)"/>
+  <path d="M32 14v36" stroke="#6366f1" stroke-width="2.5" stroke-linecap="round"/>
+  <path d="M17 19.5c4-0.8 8.5-0.4 11.5 1.4M17 27c4-0.8 8.5-0.4 11.5 1.4M17 34.5c4-0.8 8.5-0.4 11.5 1.4" stroke="#a5b4fc" stroke-width="2" stroke-linecap="round" fill="none"/>
+  <path d="M47 19.5c-4-0.8-8.5-0.4-11.5 1.4M47 27c-4-0.8-8.5-0.4-11.5 1.4M47 34.5c-4-0.8-8.5-0.4-11.5 1.4" stroke="#a5b4fc" stroke-width="2" stroke-linecap="round" fill="none"/>
+  <circle cx="46.5" cy="46.5" r="8.5" fill="#fbbf24"/>
+  <path d="M42.5 46.5h8M46.5 42.5v8" stroke="#78350f" stroke-width="2.2" stroke-linecap="round"/>
+</svg>
