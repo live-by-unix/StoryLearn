@@ -9,8 +9,13 @@ describe('config constants', () => {
     }
   });
 
-  it('exposes six CEFR levels', () => {
-    expect(CEFR_LEVELS.map((l) => l.code)).toEqual(['A1', 'A2', 'B1', 'B2', 'C1', 'C2']);
+  it('exposes the extended difficulty scale', () => {
+    const codes = CEFR_LEVELS.map((l) => l.code);
+    expect(codes).toContain('A0');
+    expect(codes).toContain('C2+');
+    expect(codes.length).toBe(13);
+    expect(codes[0]).toBe('A0');
+    expect(codes[codes.length - 1]).toBe('C2+');
   });
 
   it('exposes all required genres', () => {

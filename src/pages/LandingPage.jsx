@@ -12,7 +12,7 @@ const FEATURES = [
 ];
 
 const STEPS = [
-  { title: 'Pick your language & level', text: 'Choose from 12 languages and one of six CEFR levels, from A1 Beginner to C2 Proficient.' },
+  { title: 'Pick your language & level', text: 'Choose from 12 languages and 13 difficulty levels, from A0 Absolute Beginner to C2+ Near-Native Expert.' },
   { title: 'Choose a genre & length', text: 'Adventure, mystery, fantasy, comedy and more — in short, medium, or long formats.' },
   { title: 'Read the story', text: 'An original story appears, calibrated to your level. Look up words and listen along as you read.' },
   { title: 'Write your summary', text: 'Summarize the story in the language you’re learning. Your draft autosaves as you write.' },
@@ -70,8 +70,8 @@ export default function LandingPage() {
       </section>
 
       <section className="section">
-        <h2>CEFR levels, A1 to C2</h2>
-        <p className="section-sub">The Common European Framework of Reference — the international standard for language proficiency.</p>
+        <h2>13 difficulty levels, A0 to C2+</h2>
+        <p className="section-sub">An extended CEFR scale — from Absolute Beginner to Near-Native Expert.</p>
         <div className="grid grid-3" style={{ maxWidth: 'var(--maxw)', margin: '0 auto' }}>
           {CEFR_LEVELS.map((l) => (
             <div className="card" key={l.code}>

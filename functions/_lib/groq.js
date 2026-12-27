@@ -2,7 +2,7 @@
 // All AI calls happen server-side; the Groq API key never reaches the browser.
 
 import {
-  LANGUAGE_NAMES, CEFR_LEVELS, CEFR_ORDER, LENGTH_WORDS,
+  LANGUAGE_NAMES, CEFR_LEVELS, CEFR_ORDER, CEFR_DESCRIPTIONS, LENGTH_WORDS,
   ASSESSMENT_CATEGORIES, CATEGORY_WEIGHTS,
 } from './constants.js';
 import { recordAiUsage } from './ratelimit.js';
@@ -99,10 +99,11 @@ Rules:
 function storyUserPrompt({ language, cefr_level, genre, length, topic }) {
   const langName = LANGUAGE_NAMES[language] || language;
   const topicLine = topic ? `\nTopic hint from the learner: ${topic}` : '';
+  const levelDesc = CEFR_DESCRIPTIONS[cefr_level] || cefr_level;
   return `Generate a ${genre} story for a language learner.
 
 Target language: ${langName} (code: ${language})
-CEFR level: ${cefr_level}
+CEFR level: ${cefr_level} — ${levelDesc}
 Genre: ${genre}
 Length: ${LENGTH_WORDS[length]}
 ${topicLine}
@@ -181,7 +182,7 @@ Rules:
 - Distinguish clearly between: misunderstanding the story, omitting important events, grammar errors, weak vocabulary, and poor sentence construction.
 - incorrect_sentences must quote the learner's actual sentences verbatim and provide corrections.
 - Write all feedback in English, except quoted corrected sentences which should be in the target language.
-- estimated_cefr is your estimate of the learner's overall writing proficiency: one of A1, A2, B1, B2, C1, C2.
+- estimated_cefr is your estimate of the learner's overall writing proficiency: one of ${CEFR_LEVELS.join(', ')}.
 - Return ONLY valid JSON.`;
 }
 
@@ -219,7 +220,7 @@ Grade this summary. Return a single JSON object with EXACTLY this structure:
   "vocabulary_alternatives": ["stronger word choices the learner could have used, in ${langName}"],
   "grammar_recommendations": ["actionable grammar advice"],
   "suggested_exercises": ["2-4 concrete practice exercises"],
-  "estimated_cefr": "A1|A2|B1|B2|C1|C2",
+  "estimated_cefr": "${CEFR_LEVELS.join('|')}",
   "next_steps": ["recommended next learning steps"]
 }
 
@@ -250,7 +251,7 @@ export function validateAssessment(raw) {
   }
   const strArr = (x, n = 12) =>
     Array.isArray(x) ? x.filter((i) => typeof i === 'string' && i.trim()).slice(0, n).map((i) => i.slice(0, 1000)) : [];
-  const estimated = typeof raw.estimated_cefr === 'string' && CEFR_ORDER[raw.estimated_cefr]
+  const estimated = typeof raw.estimated_cefr === 'string' && CEFR_ORDER[raw.estimated_cefr] !== undefined
     ? raw.estimated_cefr
     : null;
   const corrections = Array.isArray(raw.incorrect_sentences)
@@ -298,11 +299,13 @@ export async function gradeSummary(env, userId, { language, cefr_level, story, s
 
 export function estimateWritingLevel(estimatedCefrs) {
   const vals = (estimatedCefrs || [])
-    .filter((c) => CEFR_ORDER[c])
+    .filter((c) => CEFR_ORDER[c] !== undefined)
     .map((c) => CEFR_ORDER[c]);
   if (vals.length < 2) return null;
   const recent = vals.slice(-10);
   const avg = recent.reduce((a, b) => a + b, 0) / recent.length;
-  const rounded = Math.max(1, Math.min(6, Math.round(avg)));
+  const min = Math.min(...Object.values(CEFR_ORDER));
+  const max = Math.max(...Object.values(CEFR_ORDER));
+  const rounded = Math.max(min, Math.min(max, Math.round(avg)));
   return Object.keys(CEFR_ORDER).find((k) => CEFR_ORDER[k] === rounded) || null;
 }

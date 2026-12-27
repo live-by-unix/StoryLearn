@@ -97,7 +97,10 @@ describe('estimateWritingLevel', () => {
     expect(estimateWritingLevel(null)).toBeNull();
   });
   it('averages recent levels', () => {
-    expect(estimateWritingLevel(['A2', 'B1'])).toBe('B1'); // avg 2.5 rounds to 3
-    expect(estimateWritingLevel(['B1', 'B1', 'B2'])).toBe('B1');
+    // orders: A2=3, B1=5 -> avg 4 -> 'A2+'
+    expect(estimateWritingLevel(['A2', 'B1'])).toBe('A2+');
+    // B1=5,B1=5,B2=7 -> avg 5.67 -> 6 -> 'B1+'
+    expect(estimateWritingLevel(['B1', 'B1', 'B2'])).toBe('B1+');
+    expect(estimateWritingLevel(['A0', 'A0'])).toBe('A0');
   });
 });

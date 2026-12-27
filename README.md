@@ -26,7 +26,7 @@ StoryLearn teaches languages through a complete read → write → feedback loop
 
 ## Features
 
-- 12 languages · 6 CEFR levels · 11 genres · 3 story lengths
+- 12 languages · 13 difficulty levels (A0–C2+) · 11 genres · 3 story lengths
 - Original Groq-generated stories with structured metadata (vocabulary,
   characters, events, comprehension points, internal reference summary)
 - Interactive reader: tap-to-define vocabulary, save words, TTS narration,

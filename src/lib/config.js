@@ -22,12 +22,19 @@ export const LANGUAGES = [
 export const languageName = (code) => LANGUAGES.find((l) => l.code === code)?.name ?? code;
 
 export const CEFR_LEVELS = [
-  { code: 'A1', name: 'Beginner', description: 'Basic vocabulary, short sentences, simple grammar.' },
-  { code: 'A2', name: 'Elementary', description: 'Everyday language, common expressions, basic past and future tenses.' },
-  { code: 'B1', name: 'Intermediate', description: 'More complex narratives, descriptions, opinions, varied grammar.' },
-  { code: 'B2', name: 'Upper Intermediate', description: 'Detailed stories, idiomatic expressions, nuanced vocabulary.' },
-  { code: 'C1', name: 'Advanced', description: 'Sophisticated narratives, advanced vocabulary, literary expressions.' },
-  { code: 'C2', name: 'Proficient', description: 'Near-native complexity, subtle meanings, stylistic nuance.' },
+  { code: 'A0', name: 'Absolute Beginner', description: 'Extremely easy: single words and very short phrases, present tense only, heavy cognate use.' },
+  { code: 'A1', name: 'Beginner', description: 'Very easy: basic vocabulary, short sentences, simple present and past.' },
+  { code: 'A1+', name: 'Elementary Plus', description: 'Easy: slightly longer sentences, common expressions, basic connectors.' },
+  { code: 'A2', name: 'Elementary', description: 'Easy–moderate: everyday language, common expressions, basic past and future tenses.' },
+  { code: 'A2+', name: 'Pre-Intermediate', description: 'Moderate: connected sentences, frequent phrases, some complex structures.' },
+  { code: 'B1', name: 'Intermediate', description: 'Moderate: more complex narratives, descriptions, opinions, varied grammar.' },
+  { code: 'B1+', name: 'Upper-Basic', description: 'Moderate–challenging: richer vocabulary, hypothesis language, fewer prompt supports.' },
+  { code: 'B2', name: 'Upper Intermediate', description: 'Challenging: detailed stories, idiomatic expressions, nuanced vocabulary.' },
+  { code: 'B2+', name: 'Advanced-Basic', description: 'Challenging+: complex syntax, abstract topics, precise word choice expected.' },
+  { code: 'C1', name: 'Advanced', description: 'Hard: sophisticated narratives, advanced vocabulary, literary expressions.' },
+  { code: 'C1+', name: 'Proficient Plus', description: 'Very hard: subtle meaning, stylistic devices, near-fluent complexity.' },
+  { code: 'C2', name: 'Proficient', description: 'Extremely hard: near-native complexity, subtle meanings, stylistic nuance.' },
+  { code: 'C2+', name: 'Near-Native Expert', description: 'Extremely hard+: literary mastery, rare vocabulary, implicit meaning, stylistic virtuosity.' },
 ];
 
 export const GENRES = [
