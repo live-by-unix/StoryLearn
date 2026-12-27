@@ -1,5 +1,6 @@
 import { NavLink, Link, Outlet } from 'react-router-dom';
 import { Show, UserButton, SignInButton } from '@clerk/react';
+import { Sun, Moon } from 'lucide-react';
 import { useState } from 'react';
 
 function ThemeToggle() {
@@ -12,7 +13,7 @@ function ThemeToggle() {
   };
   return (
     <button className="icon-btn" onClick={toggle} aria-label="Toggle theme" title="Toggle theme">
-      {dark ? '☀️' : '🌙'}
+      {dark ? <Sun size={17} /> : <Moon size={17} />}
     </button>
   );
 }

@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { api } from '../lib/api.js';
 import { languageName, gradeColor, gradeLabel } from '../lib/config.js';
+import { BookOpen } from 'lucide-react';
 
 export default function HistoryPage() {
   const [stories, setStories] = useState([]);
@@ -32,7 +33,7 @@ export default function HistoryPage() {
 
       {!error && stories.length === 0 && (
         <div className="card empty-state">
-          <div className="empty-icon">📚</div>
+          <div className="empty-icon"><BookOpen size={42} /></div>
           <h3>No stories yet</h3>
           <p>Generate your first story to start your learning history.</p>
           <Link to="/learn" className="btn btn-primary">Generate a story</Link>

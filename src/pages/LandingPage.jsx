@@ -1,18 +1,19 @@
 import { Link } from 'react-router-dom';
 import { Show } from '@clerk/react';
+import { BookOpen, PenLine, Target, TrendingUp, WholeWord, AudioLines } from 'lucide-react';
 import { LANGUAGES, CEFR_LEVELS, GENRES, GITHUB_URL, SITE_URL } from '../lib/config.js';
 
 const FEATURES = [
-  { icon: '📖', title: 'Original AI stories', text: 'Every story is generated fresh by Groq in your target language — never recycled textbook filler.' },
-  { icon: '✍️', title: 'Summaries that count', text: 'Retell each story in writing. Your summary is graded against the actual story, not generic prompts.' },
-  { icon: '🎯', title: 'CEFR-calibrated', text: 'Six proficiency levels from A1 to C2 shape vocabulary, grammar, and narrative complexity.' },
-  { icon: '📈', title: 'Progress that persists', text: 'Track grades, vocabulary growth, and an AI-estimated writing level across every story.' },
-  { id: 'vocab', icon: '🔤', title: 'Vocabulary that sticks', text: 'Tap any word while reading, save it with its definition, and review it later.' },
-  { icon: '🗣️', title: 'Listen as you read', text: 'Built-in narration reads the story aloud using your browser’s text-to-speech.' },
+  { icon: BookOpen, title: 'Original AI stories', text: 'Every story is generated fresh by Groq in your target language — never recycled textbook filler.' },
+  { icon: PenLine, title: 'Summaries that count', text: 'Retell each story in writing. Your summary is graded against the actual story, not generic prompts.' },
+  { icon: Target, title: 'CEFR-calibrated', text: 'Eighteen difficulty levels from A0- to C3+ shape vocabulary, grammar, and narrative complexity.' },
+  { icon: TrendingUp, title: 'Progress that persists', text: 'Track grades, vocabulary growth, and an AI-estimated writing level across every story.' },
+  { icon: WholeWord, title: 'Vocabulary that sticks', text: 'Tap any word while reading, save it with its definition, and review it later.' },
+  { icon: AudioLines, title: 'Listen as you read', text: 'Built-in narration reads the story aloud using your browser’s text-to-speech.' },
 ];
 
 const STEPS = [
-  { title: 'Pick your language & level', text: 'Choose from 12 languages and 13 difficulty levels, from A0 Absolute Beginner to C2+ Near-Native Expert.' },
+  { title: 'Pick your language & level', text: 'Choose from 12 languages and 18 difficulty levels, from A0- Pre-Beginner to C3+ Virtuoso.' },
   { title: 'Choose a genre & length', text: 'Adventure, mystery, fantasy, comedy and more — in short, medium, or long formats.' },
   { title: 'Read the story', text: 'An original story appears, calibrated to your level. Look up words and listen along as you read.' },
   { title: 'Write your summary', text: 'Summarize the story in the language you’re learning. Your draft autosaves as you write.' },
@@ -61,7 +62,7 @@ export default function LandingPage() {
         <div className="grid grid-3" style={{ maxWidth: 'var(--maxw)', margin: '0 auto' }}>
           {FEATURES.map((f) => (
             <div className="card card-hover feature-card" key={f.title}>
-              <div className="feature-icon" aria-hidden>{f.icon}</div>
+              <div className="feature-icon" aria-hidden><f.icon size={22} /></div>
               <h3 style={{ fontSize: '1.05rem' }}>{f.title}</h3>
               <p style={{ color: 'var(--text-soft)', fontSize: '0.92rem', margin: 0 }}>{f.text}</p>
             </div>
@@ -70,8 +71,8 @@ export default function LandingPage() {
       </section>
 
       <section className="section">
-        <h2>13 difficulty levels, A0 to C2+</h2>
-        <p className="section-sub">An extended CEFR scale — from Absolute Beginner to Near-Native Expert.</p>
+        <h2>18 difficulty levels, A0- to C3+</h2>
+        <p className="section-sub">An extended CEFR scale — from Pre-Beginner to Virtuoso.</p>
         <div className="grid grid-3" style={{ maxWidth: 'var(--maxw)', margin: '0 auto' }}>
           {CEFR_LEVELS.map((l) => (
             <div className="card" key={l.code}>

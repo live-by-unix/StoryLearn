@@ -22,7 +22,9 @@ export const LANGUAGES = [
 export const languageName = (code) => LANGUAGES.find((l) => l.code === code)?.name ?? code;
 
 export const CEFR_LEVELS = [
+  { code: 'A0-', name: 'Pre-Beginner', description: 'Extremely easy: isolated words, labels, and pictures; single-word responses; no full sentences required.' },
   { code: 'A0', name: 'Absolute Beginner', description: 'Extremely easy: single words and very short phrases, present tense only, heavy cognate use.' },
+  { code: 'A0+', name: 'Novice Starter', description: 'Very easy: two-to-four-word phrases, formulaic chunks, heavy repetition.' },
   { code: 'A1', name: 'Beginner', description: 'Very easy: basic vocabulary, short sentences, simple present and past.' },
   { code: 'A1+', name: 'Elementary Plus', description: 'Easy: slightly longer sentences, common expressions, basic connectors.' },
   { code: 'A2', name: 'Elementary', description: 'Easy–moderate: everyday language, common expressions, basic past and future tenses.' },
@@ -33,8 +35,11 @@ export const CEFR_LEVELS = [
   { code: 'B2+', name: 'Advanced-Basic', description: 'Challenging+: complex syntax, abstract topics, precise word choice expected.' },
   { code: 'C1', name: 'Advanced', description: 'Hard: sophisticated narratives, advanced vocabulary, literary expressions.' },
   { code: 'C1+', name: 'Proficient Plus', description: 'Very hard: subtle meaning, stylistic devices, near-fluent complexity.' },
+  { code: 'C2-', name: 'Upper-Proficient', description: 'Very hard: sophisticated control with only rare non-native slips; complex argumentation.' },
   { code: 'C2', name: 'Proficient', description: 'Extremely hard: near-native complexity, subtle meanings, stylistic nuance.' },
   { code: 'C2+', name: 'Near-Native Expert', description: 'Extremely hard+: literary mastery, rare vocabulary, implicit meaning, stylistic virtuosity.' },
+  { code: 'C3', name: 'Native Mastery', description: 'Beyond benchmark: native-level idiom, register control, pragmatic nuance, and stylistic range.' },
+  { code: 'C3+', name: 'Virtuoso', description: 'Ultimate: literary experimentation, archaic or rare registers, and rhetorical mastery beyond native benchmarks.' },
 ];
 
 export const GENRES = [

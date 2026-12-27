@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import { api } from '../lib/api.js';
 import { gradeColor, gradeLabel } from '../lib/config.js';
+import { TriangleAlert } from 'lucide-react';
 
 function BarChart({ points, height = 160 }) {
   // points: [{label, value}]
@@ -99,7 +100,8 @@ export default function ProgressPage() {
             </p>
           )}
           <p style={{ fontSize: '0.78rem', color: 'var(--text-faint)', marginTop: '1rem' }}>
-            ⚠️ This is an AI-based estimate for practice purposes — not an official CEFR certification.
+            <TriangleAlert size={14} style={{ verticalAlign: '-2px', marginRight: '0.3rem' }} />
+            This is an AI-based estimate for practice purposes — not an official CEFR certification.
           </p>
         </div>
       </div>

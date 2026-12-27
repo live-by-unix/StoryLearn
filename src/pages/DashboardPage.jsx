@@ -31,7 +31,7 @@ export default function DashboardPage() {
 
   return (
     <div className="page">
-      <h1>Welcome back, {firstName} 👋</h1>
+      <h1>Welcome back, {firstName}</h1>
       <p style={{ color: 'var(--text-soft)' }}>
         Keep the streak going — read a story, write a summary, and level up your writing.
       </p>

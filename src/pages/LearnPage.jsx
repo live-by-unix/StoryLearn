@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { api, ApiError } from '../lib/api.js';
 import { LANGUAGES, CEFR_LEVELS, GENRES, STORY_LENGTHS, languageName } from '../lib/config.js';
+import { Sparkles } from 'lucide-react';
 
 export default function LearnPage() {
   const navigate = useNavigate();
@@ -130,7 +131,7 @@ export default function LearnPage() {
             {loading ? (
               <><span className="spinner" style={{ borderTopColor: '#fff' }} /> Generating story…</>
             ) : (
-              '✨ Generate story'
+              <><Sparkles size={18} /> Generate story</>
             )}
           </button>
           {loading && (

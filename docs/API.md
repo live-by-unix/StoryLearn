@@ -22,7 +22,7 @@ No auth. IP rate-limited. Returns service status.
 ### POST `/api/stories/generate`
 Body: `{ language, cefr_level, genre, length, topic? }`
 - `language`: one of `en es fr de it pt ja ko zh nl ru ar`
-- `cefr_level`: one of `A0 A1 A1+ A2 A2+ B1 B1+ B2 B2+ C1 C1+ C2 C2+`
+- `cefr_level`: one of `A0- A0 A0+ A1 A1+ A2 A2+ B1 B1+ B2 B2+ C1 C1+ C2- C2 C2+ C3 C3+`
 - `genre`: one of the 11 supported genres
 - `length`: `short|medium|long`
 - `topic`: optional string ≤200 chars

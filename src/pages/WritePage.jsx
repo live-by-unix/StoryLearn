@@ -2,6 +2,7 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import { useParams, Link, useNavigate } from 'react-router-dom';
 import { api, ApiError } from '../lib/api.js';
 import { languageName } from '../lib/config.js';
+import { ArrowLeft } from 'lucide-react';
 
 const draftKey = (id) => `storylearn-draft-${id}`;
 
@@ -85,7 +86,7 @@ export default function WritePage() {
   return (
     <div className="writer-wrap" style={{ padding: '0 1.25rem 4rem' }}>
       <div style={{ marginBottom: '1rem' }}>
-        <Link to={`/reader/${story.id}`} className="btn btn-ghost btn-sm">← Back to story</Link>
+        <Link to={`/reader/${story.id}`} className="btn btn-ghost btn-sm"><ArrowLeft size={15} /> Back to story</Link>
       </div>
 
       <h1 style={{ fontFamily: 'var(--font-serif)' }}>Summarize: {story.title}</h1>

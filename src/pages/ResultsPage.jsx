@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { useParams, Link } from 'react-router-dom';
 import { api, ApiError } from '../lib/api.js';
 import { ASSESSMENT_CATEGORIES, gradeLabel, gradeColor } from '../lib/config.js';
+import { ArrowLeft, PenLine, CheckCircle2, ArrowRight, CircleAlert } from 'lucide-react';
 import ScoreRing from '../components/ScoreRing.jsx';
 
 export default function ResultsPage() {
@@ -51,8 +52,8 @@ export default function ResultsPage() {
   return (
     <div className="page page-narrow">
       <div style={{ display: 'flex', gap: '0.75rem', marginBottom: '1.25rem', flexWrap: 'wrap' }}>
-        <Link to={`/reader/${a.story_id}`} className="btn btn-ghost btn-sm">← Story</Link>
-        <Link to={`/write/${a.story_id}`} className="btn btn-primary btn-sm">✍️ Rewrite summary</Link>
+        <Link to={`/reader/${a.story_id}`} className="btn btn-ghost btn-sm"><ArrowLeft size={15} /> Story</Link>
+        <Link to={`/write/${a.story_id}`} className="btn btn-primary btn-sm"><PenLine size={15} /> Rewrite summary</Link>
         <Link to="/progress" className="btn btn-ghost btn-sm">View progress</Link>
       </div>
 
@@ -101,7 +102,7 @@ export default function ResultsPage() {
       <div className="grid grid-2" style={{ marginBottom: '1.25rem' }}>
         {fb.did_well?.length > 0 && (
           <div className="card">
-            <h3 style={{ marginTop: 0, color: 'var(--success)' }}>✓ What you did well</h3>
+            <h3 style={{ marginTop: 0, color: 'var(--success)', display: 'flex', alignItems: 'center', gap: '0.4rem' }}><CheckCircle2 size={20} /> What you did well</h3>
             <ul style={{ margin: 0, paddingLeft: '1.2rem', color: 'var(--text-soft)' }}>
               {fb.did_well.map((x, i) => <li key={i} style={{ marginBottom: '0.4rem' }}>{x}</li>)}
             </ul>
@@ -109,7 +110,7 @@ export default function ResultsPage() {
         )}
         {fb.missed?.length > 0 && (
           <div className="card">
-            <h3 style={{ marginTop: 0, color: 'var(--accent)' }}>◌ What you missed</h3>
+            <h3 style={{ marginTop: 0, color: 'var(--accent)', display: 'flex', alignItems: 'center', gap: '0.4rem' }}><CircleAlert size={20} /> What you missed</h3>
             <ul style={{ margin: 0, paddingLeft: '1.2rem', color: 'var(--text-soft)' }}>
               {fb.missed.map((x, i) => <li key={i} style={{ marginBottom: '0.4rem' }}>{x}</li>)}
             </ul>
@@ -124,7 +125,7 @@ export default function ResultsPage() {
             <div className="correction-item" key={i}>
               {c.category && <div className="corr-label">{c.category.replace(/_/g, ' ')}</div>}
               {c.original && <div className="corr-orig">“{c.original}”</div>}
-              {c.corrected && <div className="corr-fixed">→ “{c.corrected}”</div>}
+              {c.corrected && <div className="corr-fixed" style={{ display: 'flex', alignItems: 'center', gap: '0.35rem' }}><ArrowRight size={15} /> “{c.corrected}”</div>}
               {c.explanation && <div className="corr-explain">{c.explanation}</div>}
             </div>
           ))}

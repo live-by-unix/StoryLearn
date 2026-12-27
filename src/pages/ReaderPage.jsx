@@ -2,6 +2,7 @@ import { useEffect, useMemo, useRef, useState, useCallback } from 'react';
 import { useParams, Link, useNavigate } from 'react-router-dom';
 import { api, ApiError } from '../lib/api.js';
 import { languageName, lengthLabel } from '../lib/config.js';
+import { ArrowLeft, Pause, Play, PenLine, Lightbulb, Check, Plus } from 'lucide-react';
 
 const TTS_LANG = {
   en: 'en-US', es: 'es-ES', fr: 'fr-FR', de: 'de-DE', it: 'it-IT',
@@ -183,7 +184,7 @@ export default function ReaderPage() {
   return (
     <div className="reader-layout" style={{ padding: '0 1.25rem 4rem' }}>
       <div className="reader-toolbar">
-        <Link to="/history" className="btn btn-ghost btn-sm">← Back</Link>
+        <Link to="/history" className="btn btn-ghost btn-sm"><ArrowLeft size={15} /> Back</Link>
         <span className="badge">{languageName(story.language)}</span>
         <span className="badge badge-neutral">{story.cefr_level}</span>
         <span className="badge badge-neutral">{story.genre}</span>
@@ -197,7 +198,7 @@ export default function ReaderPage() {
           disabled={speaking}
           title="Read story aloud"
         >
-          {speaking ? '⏸ Stop' : '🔊 Listen'}
+          {speaking ? <><Pause size={15} /> Stop</> : <><Play size={15} /> Listen</>}
         </button>
       </div>
 
@@ -218,13 +219,14 @@ export default function ReaderPage() {
 
       <div style={{ marginTop: '2.5rem', display: 'flex', gap: '0.75rem', flexWrap: 'wrap' }}>
         <button className="btn btn-primary btn-lg" onClick={() => navigate(`/write/${story.id}`)}>
-          ✍️ Write your summary
+          <PenLine size={18} /> Write your summary
         </button>
         <Link to="/learn" className="btn btn-ghost btn-lg">New story</Link>
       </div>
 
       <p style={{ marginTop: '2rem', fontSize: '0.85rem', color: 'var(--text-faint)' }}>
-        💡 Highlighted words are key vocabulary for this story — click any to see the definition.
+        <Lightbulb size={15} style={{ verticalAlign: '-2px', marginRight: '0.35rem' }} />
+        Highlighted words are key vocabulary for this story — click any to see the definition.
       </p>
 
       {popover && (
@@ -242,7 +244,9 @@ export default function ReaderPage() {
           )}
           <div className="wp-actions">
             <button className="btn btn-primary btn-sm" onClick={() => saveWord(popover.entry)}>
-              {savedWords.has(normalizeWord(popover.word)) ? '✓ Saved' : '+ Save word'}
+              {savedWords.has(normalizeWord(popover.word))
+                ? <><Check size={14} /> Saved</>
+                : <><Plus size={14} /> Save word</>}
             </button>
             <button className="btn btn-ghost btn-sm" onClick={() => setPopover(null)}>Close</button>
           </div>

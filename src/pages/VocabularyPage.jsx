@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import { api } from '../lib/api.js';
 import { LANGUAGES, languageName } from '../lib/config.js';
+import { WholeWord, X } from 'lucide-react';
 
 export default function VocabularyPage() {
   const [items, setItems] = useState([]);
@@ -64,7 +65,7 @@ export default function VocabularyPage() {
         <div className="grid grid-2">{[0, 1, 2, 3].map((i) => <div className="skeleton" key={i} style={{ height: 90 }} />)}</div>
       ) : filtered.length === 0 ? (
         <div className="card empty-state">
-          <div className="empty-icon">🔤</div>
+          <div className="empty-icon"><WholeWord size={42} /></div>
           <h3>No saved words yet</h3>
           <p>While reading a story, click highlighted vocabulary words and save the ones you want to review.</p>
           <a href="/learn" className="btn btn-primary">Generate a story</a>
@@ -78,7 +79,7 @@ export default function VocabularyPage() {
                   <strong style={{ fontSize: '1.1rem' }}>{v.word}</strong>{' '}
                   <span className="badge badge-neutral">{languageName(v.language)}</span>
                 </div>
-                <button className="icon-btn" onClick={() => remove(v.id)} aria-label={`Remove ${v.word}`} title="Remove">✕</button>
+                <button className="icon-btn" onClick={() => remove(v.id)} aria-label={`Remove ${v.word}`} title="Remove"><X size={16} /></button>
               </div>
               {v.definition && <p style={{ color: 'var(--text-soft)', margin: '0.5rem 0 0.25rem', fontSize: '0.92rem' }}>{v.definition}</p>}
               {v.translation && <p style={{ color: 'var(--text-faint)', margin: 0, fontSize: '0.85rem', fontStyle: 'italic' }}>“{v.translation}”</p>}
