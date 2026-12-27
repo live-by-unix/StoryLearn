@@ -1,5 +1,5 @@
 import { NavLink, Link, Outlet } from 'react-router-dom';
-import { SignedIn, SignedOut, UserButton, SignInButton } from '@clerk/clerk-react';
+import { Show, UserButton, SignInButton } from '@clerk/react';
 import { useState } from 'react';
 
 function ThemeToggle() {
@@ -27,7 +27,7 @@ export default function Layout({ children, bare = false, wide = false }) {
               <img src="/favicon.svg" alt="" />
               StoryLearn
             </Link>
-            <SignedIn>
+            <Show when="signed-in">
               <nav className="nav-links" aria-label="Main navigation">
                 <NavLink to="/dashboard" end>Dashboard</NavLink>
                 <NavLink to="/learn">Learn</NavLink>
@@ -36,23 +36,23 @@ export default function Layout({ children, bare = false, wide = false }) {
                 <NavLink to="/history">History</NavLink>
                 <NavLink to="/settings">Settings</NavLink>
               </nav>
-            </SignedIn>
-            <SignedOut>
+            </Show>
+            <Show when="signed-out">
               <nav className="nav-links">
                 <NavLink to="/" end>Home</NavLink>
               </nav>
-            </SignedOut>
+            </Show>
             <div className="nav-actions">
               <ThemeToggle />
-              <SignedIn>
-                <UserButton afterSignOutUrl="/" />
-              </SignedIn>
-              <SignedOut>
+              <Show when="signed-in">
+                <UserButton />
+              </Show>
+              <Show when="signed-out">
                 <SignInButton mode="modal">
                   <button className="btn btn-ghost btn-sm">Sign in</button>
                 </SignInButton>
                 <Link to="/sign-up" className="btn btn-primary btn-sm">Get started</Link>
-              </SignedOut>
+              </Show>
             </div>
           </div>
         </header>

@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import { SignedIn, SignedOut } from '@clerk/clerk-react';
+import { Show } from '@clerk/react';
 import { LANGUAGES, CEFR_LEVELS, GENRES, GITHUB_URL, SITE_URL } from '../lib/config.js';
 
 const FEATURES = [
@@ -30,13 +30,13 @@ export default function LandingPage() {
           then grades the summaries you write — with detailed, category-by-category feedback.
         </p>
         <div className="hero-cta">
-          <SignedIn>
+          <Show when="signed-in">
             <Link to="/dashboard" className="btn btn-primary btn-lg">Go to dashboard</Link>
-          </SignedIn>
-          <SignedOut>
+          </Show>
+          <Show when="signed-out">
             <Link to="/sign-up" className="btn btn-primary btn-lg">Start learning free</Link>
             <Link to="/sign-in" className="btn btn-ghost btn-lg">Sign in</Link>
-          </SignedOut>
+          </Show>
         </div>
       </section>
 
@@ -105,12 +105,12 @@ export default function LandingPage() {
           <p style={{ color: 'var(--text-soft)' }}>
             Free to start. Your progress, vocabulary, and writing history are saved to your account.
           </p>
-          <SignedIn>
+          <Show when="signed-in">
             <Link to="/learn" className="btn btn-primary btn-lg">Generate a story</Link>
-          </SignedIn>
-          <SignedOut>
+          </Show>
+          <Show when="signed-out">
             <Link to="/sign-up" className="btn btn-primary btn-lg">Create free account</Link>
-          </SignedOut>
+          </Show>
           <p style={{ marginTop: '1rem', fontSize: '0.85rem', color: 'var(--text-faint)' }}>
             Open source · <a href={GITHUB_URL} target="_blank" rel="noreferrer">github.com/live-by-unix/StoryLearn</a> · {SITE_URL}
           </p>

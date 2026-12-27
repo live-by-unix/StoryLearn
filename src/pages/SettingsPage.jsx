@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { useUser, useClerk } from '@clerk/clerk-react';
+import { useUser, useClerk } from '@clerk/react';
 import { useNavigate } from 'react-router-dom';
 import { api } from '../lib/api.js';
 import { LANGUAGES, CEFR_LEVELS } from '../lib/config.js';

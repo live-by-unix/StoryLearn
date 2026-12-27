@@ -1,5 +1,5 @@
 import { Routes, Route, Navigate, useLocation } from 'react-router-dom';
-import { SignedIn, SignedOut, SignIn, SignUp, useAuth } from '@clerk/clerk-react';
+import { Show, SignIn, SignUp, useAuth } from '@clerk/react';
 import { useEffect } from 'react';
 import Layout from './components/Layout.jsx';
 import LandingPage from './pages/LandingPage.jsx';
@@ -23,12 +23,13 @@ function AuthBridge() {
 }
 
 function RequireAuth({ children }) {
+  const location = useLocation();
   return (
     <>
-      <SignedOut>
-        <Navigate to="/sign-in" replace state={{ from: useLocation().pathname }} />
-      </SignedOut>
-      <SignedIn>{children}</SignedIn>
+      <Show when="signed-out">
+        <Navigate to="/sign-in" replace state={{ from: location.pathname }} />
+      </Show>
+      <Show when="signed-in">{children}</Show>
     </>
   );
 }

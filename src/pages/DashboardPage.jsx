@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { useUser } from '@clerk/clerk-react';
+import { useUser } from '@clerk/react';
 import { api } from '../lib/api.js';
 import { languageName, gradeLabel } from '../lib/config.js';
 import ScoreRing from '../components/ScoreRing.jsx';

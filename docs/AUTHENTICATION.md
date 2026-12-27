@@ -2,14 +2,14 @@
 
 ## Clerk integration
 
-**Frontend** — `@clerk/clerk-react`:
+**Frontend** — `@clerk/react`:
 
 - `ClerkProvider` wraps the app (`src/main.jsx`) with the publishable key.
 - `/sign-in` and `/sign-up` render Clerk's `<SignIn>`/`<SignUp>` components
   (email always; Google appears when enabled in the Clerk dashboard).
 - `AuthBridge` (`src/App.jsx`) registers `getToken` with `apiFetch`, so
   every API call carries `Authorization: Bearer <session-jwt>`.
-- Protected routes render only inside `<SignedIn>`; signed-out users are
+- Protected routes render only inside `<Show when="signed-in">`; signed-out users are
   redirected to `/sign-in`.
 - `UserButton` provides profile + sign-out; Settings also has an explicit
   sign-out.

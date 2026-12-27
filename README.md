@@ -45,7 +45,7 @@ StoryLearn teaches languages through a complete read → write → feedback loop
 |---|---|
 | Frontend | React 19, Vite, React Router, hand-rolled CSS design system |
 | AI | Groq (`openai/gpt-oss-20b` by default) — server-side only |
-| Auth | Clerk (`@clerk/clerk-react` frontend, `jose` JWKS verification backend) |
+| Auth | Clerk (`@clerk/react` frontend, `jose` JWKS verification backend) |
 | Backend | Cloudflare Pages Functions |
 | Database | Cloudflare D1 (SQLite) |
 | Hosting | Cloudflare Pages (`storylearn-now`) |
